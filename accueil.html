@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axiom Digital, agence web et solutions digitales au Bénin</title>
+<meta name="description" content="Sites, catalogues et paiement Mobile Money pour les entreprises béninoises. À partir de 75 000 FCFA. Devis gratuit sous 24h.">
+<meta property="og:title" content="Axiom Digital, votre présence web enfin rentable">
+<meta property="og:description" content="Sites, catalogues et paiement Mobile Money conçus au Bénin. À partir de 75 000 FCFA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{
+--night-950:#010413;--night-900:#0A1120;--night-800:#101B30;--night-700:#1A2A45;
+--cyan-400:#38CDF2;--cyan-500:#1FB6E0;--teal-600:#0A6F86;--teal-700:#075E72;
+--anthra:#394046;--slate-600:#55637A;--silver-100:#E8EDF4;--silver-300:#B9C4D4;--white:#fff;
+--grad-neon:linear-gradient(135deg,#38CDF2,#068CA9);
+--font-d:'Space Grotesk',system-ui,sans-serif;--font-b:'Inter',system-ui,sans-serif;
+--display:clamp(2.6rem,7vw,5.2rem);--hero:clamp(2.3rem,5.5vw,4.2rem);--h2:clamp(1.9rem,4vw,2.9rem);
+--caps:.2em;
+--s2:.5rem;--s3:.75rem;--s4:1rem;--s6:1.5rem;--s8:2rem;--s12:3rem;--s16:4rem;--s20:5rem;
+--sec:clamp(5rem,11vw,8.5rem);
+--r-btn:.55rem;--r-card:1.1rem;--r-pill:999px;
+--neon:0 0 28px rgba(56,205,242,.35);
+--ease:cubic-bezier(.22,1,.36,1);--fast:150ms;--base:280ms;
+}
+.on-dark{--bg:var(--night-950);--surface:var(--night-800);--surface2:var(--night-900);--border:var(--night-700);--text:var(--silver-100);--muted:var(--silver-300);--accent:var(--cyan-400);--accent-h:var(--cyan-500);--glass:rgba(255,255,255,.05);--glass-b:rgba(255,255,255,.12)}
+.on-light{--bg:var(--white);--surface:#F4F7FA;--surface2:#EAF0F6;--border:#DCE3EC;--text:var(--anthra);--muted:var(--slate-600);--accent:var(--teal-600);--accent-h:var(--teal-700);--glass:rgba(255,255,255,.7);--glass-b:rgba(255,255,255,.85)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);line-height:1.65;background:var(--night-950);color:var(--silver-100);overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:.01em;line-height:1.1;font-weight:700}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s6)}
+.sec{background:var(--bg);color:var(--text);padding:var(--sec) 0;position:relative}
+.idx{font-family:var(--font-d);font-size:.8rem;font-weight:600;letter-spacing:var(--caps);color:var(--accent);text-transform:uppercase;display:inline-flex;align-items:center;gap:.6rem}
+.idx::before{content:'';width:28px;height:1px;background:var(--accent);opacity:.6}
+.eyebrow{font-family:var(--font-d);text-transform:uppercase;letter-spacing:var(--caps);font-size:.8rem;color:var(--accent);margin-bottom:var(--s4)}
+.h2{font-size:var(--h2);margin:var(--s4) 0 var(--s6)}
+.lead{color:var(--muted);max-width:56ch;font-size:1.05rem}
+
+/* icons */
+[data-lucide]{width:1em;height:1em;stroke-width:1.6}
+.svc-ico [data-lucide]{width:28px;height:28px}
+/* Simple Icons (logos de marque) via masque, colorés par currentColor */
+.si{display:inline-block;width:18px;height:18px;background:currentColor;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;vertical-align:middle}
+
+/* preloader */
+.preloader{position:fixed;inset:0;z-index:200;background:var(--night-950);display:grid;place-items:center;transition:opacity .8s var(--ease),visibility .8s}
+.preloader.done{opacity:0;visibility:hidden}
+#plc{position:absolute;inset:0;width:100%;height:100%}
+
+/* cursor */
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:117}
+.cdot,.cring{position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;z-index:120;transform:translate(-50%,-50%)}
+.cdot{width:9px;height:9px;background:var(--cyan-400);box-shadow:0 0 14px rgba(56,205,242,.9),0 0 30px rgba(56,205,242,.4);transition:width var(--base) var(--ease),height var(--base) var(--ease)}
+.cdot.hot{width:15px;height:15px}
+.cring{opacity:0}
+.cring.label{opacity:1;padding:.5rem .9rem;border-radius:var(--r-pill);background:var(--cyan-400);font-family:var(--font-d);font-size:.78rem;font-weight:600;color:var(--night-950);white-space:nowrap;box-shadow:0 0 24px rgba(56,205,242,.5)}
+@media(hover:none){.cdot,.cring,#dust{display:none}}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:var(--grad-neon);box-shadow:var(--neon);transition:width 80ms linear}
+
+/* navbar */
+.nav{--accent:var(--cyan-400);--accent-h:var(--cyan-500);position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1200px,calc(100% - 2rem));z-index:90;display:flex;align-items:center;justify-content:space-between;padding:.65rem .65rem .65rem 1.4rem;border-radius:var(--r-pill);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background var(--base),box-shadow var(--base)}
+@supports not (backdrop-filter:blur(1px)){.nav{background:rgba(10,17,32,.92)}}
+.nav.scrolled{background:rgba(1,4,19,.82);box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.brand{font-family:var(--font-d);font-weight:700;letter-spacing:.08em;color:var(--silver-100);font-size:1.1rem}
+.brand span{color:var(--cyan-400)}
+.nav-links{display:flex;gap:var(--s6);list-style:none;font-size:.9rem}
+.nav-links a{color:var(--silver-300);position:relative;padding:.3rem 0;transition:color var(--fast)}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--cyan-400);transition:width var(--base) var(--ease)}
+.nav-links a:hover{color:var(--silver-100)}
+.nav-links a:hover::after{width:100%}
+.burger{display:none;background:none;border:0;color:var(--silver-100);cursor:pointer;padding:.4rem}
+.burger [data-lucide]{width:26px;height:26px}
+@media(max-width:880px){.nav-links,.nav>.btn{display:none}.burger{display:block}}
+
+/* mobile menu */
+.mmenu{position:fixed;inset:0;z-index:95;background:rgba(1,4,19,.97);backdrop-filter:blur(20px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--s6);transform:translateY(-100%);transition:transform .5s var(--ease);visibility:hidden}
+.mmenu.open{transform:none;visibility:visible}
+.mmenu a{font-family:var(--font-d);font-size:1.5rem;color:var(--silver-100)}
+.mmenu .close{position:absolute;top:24px;right:24px;background:none;border:0;color:var(--silver-100);cursor:pointer}
+.mmenu .close [data-lucide]{width:30px;height:30px}
+
+/* buttons */
+.btn{position:relative;overflow:hidden;font-family:var(--font-d);font-weight:600;font-size:1rem;border:1px solid transparent;border-radius:var(--r-btn);padding:.8rem 1.6rem;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;transition:transform var(--base) var(--ease),background var(--fast),box-shadow var(--base),border-color var(--fast);will-change:transform}
+.btn [data-lucide]{width:18px;height:18px}
+.btn-primary{background:var(--accent);color:var(--night-950)}
+.btn-primary:hover{background:var(--accent-h);box-shadow:var(--neon)}
+.btn-secondary{background:transparent;color:var(--text);border-color:var(--border)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn-wa{background:#25D366;color:#05300f}
+.btn-wa:hover{background:#20c15c;box-shadow:0 0 24px rgba(37,211,102,.4)}
+.btn-lg{padding:1rem 2rem;font-size:1.1rem}
+.btn-sm{padding:.55rem 1.1rem;font-size:.9rem}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);animation:ripple .9s var(--ease);pointer-events:none}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+@media(hover:none){.btn:active{transform:scale(.96)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:100vh;display:grid;place-items:center;text-align:center;padding:9rem 0 var(--s20)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0,transparent 40%,var(--night-950) 92%);z-index:1;pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:min(960px,94%);margin:0 auto}
+.hero .eyebrow{color:var(--cyan-400);font-size:.9rem;text-shadow:0 0 18px rgba(56,205,242,.5);margin-bottom:var(--s6)}
+.hero h1{font-size:var(--hero);color:var(--silver-100);margin-bottom:var(--s8);line-height:1.12;letter-spacing:-.01em}
+.hero p{color:var(--silver-300);margin:0 auto var(--s8);max-width:62ch;font-size:1.18rem;line-height:1.7}
+.hero-cta{display:flex;gap:var(--s4);justify-content:center;flex-wrap:wrap}
+.hero-note{margin-top:var(--s6);padding-top:var(--s4);color:var(--silver-300);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;line-height:1.6;text-align:center}
+.hero .hero-note{font-size:.9rem}
+.hero-note b{color:var(--cyan-400);font-weight:600}
+.hero-note [data-lucide]{width:13px;height:13px}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--silver-300);opacity:.6;animation:bob 2s var(--ease) infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* constat (titre à gauche, illustration + paragraphe à droite) */
+.constat{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s16);align-items:center}
+.constat h2{font-size:var(--display);line-height:1.05}
+.constat .accent{color:var(--accent)}
+.constat-right{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s6)}
+.constat-illus{align-self:center;background:#fff;border:1px solid #D3DBE6;border-radius:20px;padding:var(--s6) var(--s8);box-shadow:0 26px 55px rgba(0,0,0,.42)}
+.constat-illus img{display:block;height:240px;width:auto}
+@media(max-width:820px){.constat{grid-template-columns:1fr;gap:var(--s8)}.constat-illus img{height:200px}}
+
+/* services (patron B asymétrique) */
+.split-b{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--s16)}
+.split-b .sticky{position:sticky;top:120px;align-self:start}
+.svc-list{display:flex;flex-direction:column}
+.svc{display:flex;gap:var(--s6);padding:var(--s8) 0;border-top:1px solid var(--border);position:relative;transition:padding-left var(--base) var(--ease)}
+.svc:last-child{border-bottom:1px solid var(--border)}
+.svc:hover{padding-left:var(--s4)}
+.svc-ico{flex:0 0 auto;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--surface2);color:var(--accent);border:1px solid var(--border);transition:background var(--base),color var(--base)}
+.svc:hover .svc-ico{background:var(--grad-neon);color:var(--night-950);border-color:transparent}
+.svc h4{font-size:1.3rem;margin-bottom:.4rem}
+.svc p{color:var(--muted);font-size:.98rem}
+.svc .more{margin-top:var(--s3);display:inline-flex;align-items:center;gap:.4rem;color:var(--accent);font-family:var(--font-d);font-weight:600;font-size:.9rem}
+.svc .more [data-lucide]{width:16px;height:16px;transition:transform var(--base)}
+.svc:hover .more [data-lucide]{transform:translateX(4px)}
+@media(max-width:820px){.split-b{grid-template-columns:1fr;gap:var(--s8)}.split-b .sticky{position:static}}
+
+/* marquee (bande technos = transition acte I, avec particules) */
+.marquee-band{position:relative;background:var(--night-800);overflow:hidden}
+.marquee-band canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.marquee-band .marquee{position:relative;z-index:1}
+.marquee{overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);padding:var(--s8) 0}
+.mtrack{display:inline-block;animation:mq 28s linear infinite}
+.mtrack span{font-family:var(--font-d);font-size:1.1rem;color:var(--silver-300);margin:0 var(--s8);letter-spacing:.04em}
+.mtrack .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--cyan-400);vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* transition oblique */
+.act-light{clip-path:polygon(0 3.5vw,100% 0,100% 100%,0 100%);margin-top:-3.5vw;padding-top:calc(var(--sec) + 3.5vw)}
+
+/* différence (patron C éditorial décalé) */
+.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s12);margin-top:var(--s12)}
+.diff-item{padding:var(--s6);border-radius:var(--r-card);background:var(--surface);border:1px solid var(--border);transition:transform var(--base) var(--ease),box-shadow var(--base)}
+.diff-item:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(5,10,22,.1)}
+.diff-item:nth-child(even){margin-top:var(--s12)}
+.diff-ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--surface2);color:var(--accent);margin-bottom:var(--s4)}
+.diff-ico [data-lucide]{width:24px;height:24px}
+.diff-item h4{font-size:1.2rem;margin-bottom:var(--s2);color:var(--text)}
+.diff-item p{color:var(--muted);font-size:.95rem}
+@media(max-width:820px){.diff-grid{grid-template-columns:1fr;gap:var(--s6)}.diff-item:nth-child(n){margin-top:0}}
+
+/* méthode (patron B) */
+.steps{display:flex;flex-direction:column;position:relative}
+.step{display:flex;gap:var(--s6);padding-bottom:var(--s8);position:relative}
+.step:not(:last-child)::before{content:'';position:absolute;left:21px;top:44px;bottom:0;width:1.5px;background:linear-gradient(var(--accent),transparent)}
+.step-n{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-d);font-weight:700;color:var(--accent);background:var(--bg);border:1.5px solid var(--accent);z-index:1}
+.step h4{font-size:1.15rem;margin-bottom:.3rem;color:var(--text)}
+.step p{color:var(--muted);font-size:.95rem}
+.guarantee{margin-top:var(--s8);padding:var(--s6);border-radius:var(--r-card);background:var(--surface);border:1px solid var(--accent);display:flex;gap:var(--s4);align-items:flex-start}
+.guarantee [data-lucide]{width:26px;height:26px;color:var(--accent);flex:0 0 auto}
+.guarantee p{color:var(--text);font-size:.98rem}
+.guarantee b{font-weight:600}
+
+/* tarifs (grille D) */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s6);margin-top:var(--s12)}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:var(--s8);display:flex;flex-direction:column;transition:transform var(--base) var(--ease),box-shadow var(--base)}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(5,10,22,.12)}
+.pcard.feat{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 24px 60px rgba(5,10,22,.15);transform:scale(1.03)}
+.pcard.feat:hover{transform:scale(1.03) translateY(-6px)}
+.badge{display:inline-flex;align-items:center;gap:.3rem;font-family:var(--font-d);font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;padding:.3rem .7rem;border-radius:var(--r-pill);background:rgba(6,140,169,.1);color:var(--accent);border:1px solid rgba(6,140,169,.3);align-self:flex-start;margin-bottom:var(--s3)}
+.pcard h4{font-size:1.2rem;color:var(--text)}
+.price{font-family:var(--font-d);font-weight:700;font-size:2.4rem;margin:var(--s3) 0;background:var(--grad-neon);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.price small{font-size:.9rem;color:var(--muted);font-weight:400;-webkit-text-fill-color:var(--muted)}
+.pcard ul{list-style:none;font-size:.92rem;color:var(--muted);margin:var(--s4) 0 var(--s6);flex:1;display:flex;flex-direction:column;gap:.5rem}
+.pcard li{display:flex;gap:.5rem;align-items:flex-start}
+.pcard li [data-lucide]{width:17px;height:17px;color:var(--accent);flex:0 0 auto;margin-top:3px}
+.price-foot{text-align:center;margin-top:var(--s8);color:var(--muted);font-size:.92rem}
+@media(max-width:820px){.prices{grid-template-columns:1fr}.pcard.feat{transform:none}.pcard.feat:hover{transform:translateY(-6px)}}
+
+/* sérénité (bloc sombre dans acte clair) */
+.serenity{--accent:var(--cyan-400);--accent-h:var(--cyan-500);background:linear-gradient(135deg,var(--night-800),var(--night-950));border-radius:calc(var(--r-card) + 4px);padding:var(--s20) var(--s8);text-align:center;color:var(--silver-100);position:relative;overflow:hidden}
+.serenity::before{content:'';position:absolute;inset:0;background:radial-gradient(500px circle at 50% 0,rgba(56,205,242,.14),transparent 70%)}
+.serenity>*{position:relative}
+.serenity .eyebrow{color:var(--cyan-400)}
+.serenity h2{color:var(--silver-100);font-size:var(--h2);margin:var(--s3) 0}
+.serenity .big{font-family:var(--font-d);font-weight:700;font-size:clamp(2.6rem,6vw,3.8rem);background:var(--grad-neon);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;margin:var(--s4) 0}
+.serenity .big small{font-size:1rem;-webkit-text-fill-color:var(--silver-300);color:var(--silver-300);font-weight:400}
+.serenity p{color:var(--silver-300);max-width:52ch;margin:0 auto var(--s8)}
+
+/* barre de statistiques = transition acte II vers III, bords obliques cyan */
+.stats-band{position:relative;isolation:isolate;margin-top:-2.6vw;padding:calc(var(--s16) + 2.6vw) 0;background:transparent}
+.stats-band::before{content:'';position:absolute;inset:0;z-index:-2;background:var(--grad-neon);clip-path:polygon(0 2.6vw,100% 0,100% calc(100% - 2.6vw),0 100%)}
+.stats-band::after{content:'';position:absolute;inset:0;z-index:-1;background:var(--night-950);clip-path:polygon(0 calc(2.6vw + 2px),100% 2px,100% calc(100% - 2.6vw - 2px),0 calc(100% - 2px))}
+
+/* barre de statistiques */
+.stats-band{padding:var(--s16) 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s8);text-align:center}
+.stat-n{font-family:var(--font-d);font-weight:700;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1;background:var(--grad-neon);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-l{margin-top:var(--s3);font-size:.9rem;color:var(--silver-300)}
+@media(max-width:700px){.stats-grid{grid-template-columns:1fr 1fr;gap:var(--s12) var(--s8)}}
+
+/* réalisations (patron E horizontal) */
+.reals{padding:var(--sec) 0}
+.reals-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s6);flex-wrap:wrap;margin-bottom:var(--s12)}
+.hscroll{display:flex;gap:var(--s6);overflow-x:auto;padding-bottom:var(--s6);scroll-snap-type:x mandatory;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.rcard{flex:0 0 340px;scroll-snap-align:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden;transition:transform var(--base) var(--ease),box-shadow var(--base),border-color var(--base);will-change:transform}
+.rcard:hover{border-color:var(--accent);box-shadow:0 24px 60px rgba(5,10,22,.4)}
+.rmock{height:220px;background:var(--night-900);display:grid;place-items:center;position:relative;overflow:hidden}
+.phone{width:120px;height:210px;border-radius:20px;border:5px solid #223;background:var(--night-950);position:relative;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.phone::before{content:'';position:absolute;top:9px;left:50%;transform:translateX(-50%);width:32px;height:4px;border-radius:3px;background:#334;z-index:2}
+.phone .screen{position:absolute;top:18px;left:8px;right:8px;bottom:8px;overflow:hidden;border-radius:10px}
+.phone .feed{display:flex;flex-direction:column;gap:6px;transition:transform 4.5s var(--ease)}
+.rcard:hover .phone .feed{transform:translateY(-45%)}
+.ui-bar{height:24px;border-radius:6px;background:var(--grad-neon);flex:0 0 auto}
+.ui-line{height:8px;border-radius:4px;background:#2a3a52;flex:0 0 auto}
+.ui-line.s{width:60%}
+.ui-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.ui-tile{height:34px;border-radius:6px;background:#1b2942}
+.rbody{padding:var(--s6)}
+.rbody h4{color:var(--text);font-size:1.15rem;margin:.5rem 0 .3rem}
+.rbody p{color:var(--muted);font-size:.9rem}
+.badge-demo{background:rgba(56,205,242,.12);color:var(--cyan-400);border:1px solid rgba(56,205,242,.3)}
+
+/* CTA final */
+.cta-final{text-align:center}
+.cta-final h2{font-size:var(--display);max-width:16ch;margin:0 auto var(--s6)}
+.cta-final .lead{margin:0 auto var(--s8)}
+.cta-final .hero-cta{justify-content:center}
+
+/* footer */
+footer{background:var(--night-950);color:var(--silver-300);padding:var(--s20) 0 var(--s8);border-top:1px solid var(--night-700);font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:var(--s8)}
+footer h5{font-family:var(--font-d);color:var(--silver-100);margin-bottom:var(--s4);font-size:.95rem}
+footer nav a{color:var(--silver-300);display:block;padding:.28rem 0;transition:color var(--fast)}
+footer nav a:hover{color:var(--cyan-400)}
+.foot-brand p{margin:var(--s3) 0 var(--s6);max-width:32ch}
+.socials{display:flex;gap:var(--s3)}
+.socials a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--night-800);border:1px solid var(--night-700);color:var(--silver-300);transition:all var(--base)}
+.socials a:hover{background:var(--grad-neon);color:var(--night-950);border-color:transparent;transform:translateY(-3px)}
+.socials [data-lucide]{width:18px;height:18px}
+.foot-bottom{margin-top:var(--s16);padding-top:var(--s6);border-top:1px solid var(--night-700);text-align:center;color:var(--silver-300);font-size:.85rem}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+
+/* whatsapp float : icône seule, texte au survol */
+.wa{position:fixed;right:20px;bottom:20px;z-index:88;display:inline-flex;align-items:center;gap:0;padding:1rem;border-radius:var(--r-pill);background:#25D366;color:#fff;font-family:var(--font-d);font-weight:600;font-size:.9rem;box-shadow:0 8px 24px rgba(37,211,102,.4);transition:gap var(--base) var(--ease),padding var(--base) var(--ease)}
+.wa .si{width:24px;height:24px;flex:0 0 auto}
+.wa .lbl{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width var(--base) var(--ease),opacity var(--base)}
+.wa:hover{gap:.55rem;padding:1rem 1.4rem}
+.wa:hover .lbl{max-width:220px;opacity:1}
+
+/* animations */
+.reveal{opacity:0;transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.up{transform:translateY(36px)}.reveal.left{transform:translateX(-40px)}.reveal.right{transform:translateX(40px)}
+.reveal.in{opacity:1;transform:none}
+.split .word{display:inline-block;opacity:0;transform:translateY(.6em);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.split.in .word{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}.reveal,.split .word{opacity:1;transform:none}.cdot,.cring,#dust,.progress{display:none}.mtrack,.wa,.scroll-hint{animation:none}.preloader{display:none}}
+.on-light .btn-primary{color:var(--white)} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent,#1FB6E0);outline-offset:2px} .skip{position:absolute;left:-999px;top:8px;z-index:300;background:var(--cyan-400);color:#010413;padding:.7rem 1.1rem;border-radius:8px;font-family:var(--font-d);font-weight:600;text-decoration:none} .skip:focus{left:8px}</style>
+</head>
+<body>
+<a href="#main" class="skip">Aller au contenu</a>
+
+<div class="preloader" id="preloader"><canvas id="plc"></canvas></div>
+<canvas id="dust"></canvas>
+<div class="progress" id="progress"></div>
+<div class="cring" id="cring"></div>
+<div class="cdot" id="cdot"></div>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">AXIOM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="realisations.html">Réalisations</a></li>
+    <li><a href="tarifs.html">Tarifs</a></li>
+    <li><a href="agence.html">Agence</a></li>
+  </ul>
+  <a href="contact.html" class="btn btn-primary btn-sm magnetic">Devis gratuit</a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu"><i data-lucide="menu"></i></button>
+</nav>
+
+<div class="mmenu" id="mmenu">
+  <button class="close" id="mclose" aria-label="Fermer le menu"><i data-lucide="x"></i></button>
+  <a href="services.html">Services</a>
+  <a href="realisations.html">Réalisations</a>
+  <a href="tarifs.html">Tarifs</a>
+  <a href="agence.html">Agence</a>
+  <a href="contact.html" class="btn btn-primary btn-lg">Devis gratuit</a>
+  <a href="#" class="btn btn-wa btn-lg"><span class="si" style="-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons/icons/whatsapp.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons/icons/whatsapp.svg)"></span>WhatsApp</a>
+</div>
+
+<!-- ACTE I : SÉDUIRE -->
+<main id="main">
+<header class="hero on-dark" id="top">
+  <canvas id="net"></canvas>
+  <div class="wrap hero-in">
+    <p class="eyebrow" data-parallax="-0.05">Solutions digitales · Cotonou</p>
+    <h1 class="split">Des plateformes web qui font grandir les entreprises africaines.</h1>
+    <p data-parallax="0.04">Axiom Digital conçoit des sites, catalogues et solutions de paiement sur mesure, rapides, sécurisés et pensés pour vos clients, où qu'ils soient.</p>
+    <div class="hero-cta">
+      <a href="contact.html" class="btn btn-primary btn-lg magnetic">Démarrer un projet <i data-lucide="arrow-right"></i></a>
+      <a href="#" class="btn btn-wa btn-lg magnetic"><span class="si" style="-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons/icons/whatsapp.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons/icons/whatsapp.svg)"></span> Discuter sur WhatsApp</a>
+    </div>
+    <p class="hero-note"><i data-lucide="sparkles" style="color:var(--cyan-400)"></i> À partir de <b>75 000 FCFA</b>, ou <b>20 000 FCFA par mois</b></p>
+  </div>
+  <div class="scroll-hint"><i data-lucide="chevron-down"></i></div>
+</header>
+
+<!-- 02 CONSTAT (titre à gauche, illustration + paragraphe à droite) -->
+<section class="sec on-dark">
+  <div class="wrap constat">
+    <div class="constat-left">
+      <span class="idx reveal up">01 / Le constat</span>
+      <h2 class="reveal up" style="margin-top:var(--s6)">Vos clients vous cherchent en ligne.<br><span class="accent">Vous trouvent-ils ?</span></h2>
+    </div>
+    <div class="constat-right">
+      <div class="constat-illus reveal right"><img src="../assets/undraw_searching_axiom.svg" alt="Une personne cherche une information en ligne" width="186" height="240" loading="lazy"></div>
+      <p class="lead reveal up">Aujourd'hui, un client qui hésite entre deux entreprises tranche en quelques secondes, sur son téléphone. Sans présence web crédible, la décision se prend sans vous. Nous construisons cette présence, et nous la rendons rentable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 SERVICES (patron B) -->
+<section class="sec on-dark" id="services" style="background:var(--night-900)">
+  <div class="wrap split-b">
+    <div class="sticky">
+      <span class="idx reveal up">02 / Nos expertises</span>
+      <h2 class="h2 reveal up">Ce que nous construisons pour vous</h2>
+      <p class="lead reveal up">Chaque projet part d'un problème concret : vendre davantage, gagner du temps, ou encaisser plus simplement.</p>
+      <a href="contact.html" class="btn btn-secondary magnetic reveal up" style="margin-top:var(--s6)">Parler de mon projet <i data-lucide="arrow-right"></i></a>
+    </div>
+    <div class="svc-list">
+      <a href="sites-web.html" class="svc reveal right" data-cursor-label="Découvrir →">
+        <div class="svc-ico"><i data-lucide="globe"></i></div>
+        <div><h4>Sites web & vitrines</h4><p>Des sites rapides et lisibles sur tous les téléphones, optimisés pour être trouvés sur Google au Bénin.</p><span class="more">Découvrir <i data-lucide="arrow-right"></i></span></div>
+      </a>
+      <a href="catalogue.html" class="svc reveal right" data-cursor-label="Découvrir →">
+        <div class="svc-ico"><i data-lucide="layout-grid"></i></div>
+        <div><h4>Catalogue & réservation</h4><p>Vos produits consultables à tout moment, ou un agenda de rendez-vous qui se remplit sans coup de fil.</p><span class="more">Découvrir <i data-lucide="arrow-right"></i></span></div>
+      </a>
+      <a href="mobile-money.html" class="svc reveal right" data-cursor-label="Découvrir →">
+        <div class="svc-ico"><i data-lucide="smartphone-nfc"></i></div>
+        <div><h4>Paiement Mobile Money</h4><p>Encaissez par MTN MoMo et Moov Flooz. Intégration FedaPay et KKiaPay, testée et sécurisée.</p><span class="more">Découvrir <i data-lucide="arrow-right"></i></span></div>
+      </a>
+      <a href="maintenance.html" class="svc reveal right" data-cursor-label="Découvrir →">
+        <div class="svc-ico"><i data-lucide="shield-check"></i></div>
+        <div><h4>Maintenance & évolution</h4><p>Votre plateforme reste rapide, sécurisée et à jour. Nous restons disponibles après la livraison.</p><span class="more">Découvrir <i data-lucide="arrow-right"></i></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 BANDEAU TECHNOS (transition acte I, particules en fond) -->
+<div class="marquee-band on-dark">
+  <canvas id="netBand"></canvas>
+  <div class="marquee"><div class="mtrack">
+    <span>React</span><span class="dot"></span><span>Next.js</span><span class="dot"></span><span>Laravel</span><span class="dot"></span><span>PHP</span><span class="dot"></span><span>MTN MoMo</span><span class="dot"></span><span>Moov Flooz</span><span class="dot"></span><span>FedaPay</span><span class="dot"></span><span>KKiaPay</span><span class="dot"></span>
+    <span>React</span><span class="dot"></span><span>Next.js</span><span class="dot"></span><span>Laravel</span><span class="dot"></span><span>PHP</span><span class="dot"></span><span>MTN MoMo</span><span class="dot"></span><span>Moov Flooz</span><span class="dot"></span><span>FedaPay</span><span class="dot"></span><span>KKiaPay</span><span class="dot"></span>
+  </div></div>
+</div>
+
+<!-- ACTE II : CONVAINCRE -->
+<section class="sec on-light" id="difference">
+  <div class="wrap">
+    <span class="idx reveal up">03 / Notre différence</span>
+    <h2 class="h2 reveal up">Une agence qui connaît votre terrain</h2>
+    <div class="diff-grid">
+      <div class="diff-item reveal up"><div class="diff-ico"><i data-lucide="smartphone"></i></div><h4>Pensé pour le mobile africain</h4><p>Nos plateformes se chargent vite, même sur une connexion faible et un téléphone d'entrée de gamme. C'est là que sont vos clients.</p></div>
+      <div class="diff-item reveal up"><div class="diff-ico"><i data-lucide="wallet"></i></div><h4>Le paiement local intégré</h4><p>Mobile Money n'est pas une option chez nous, c'est un standard. Vos clients paient comme ils ont l'habitude de payer.</p></div>
+      <div class="diff-item reveal up"><div class="diff-ico"><i data-lucide="message-circle"></i></div><h4>WhatsApp au cœur du parcours</h4><p>Vos visiteurs vous joignent en un clic, sur le canal qu'ils utilisent déjà. Aucun formulaire ne remplacera cette simplicité.</p></div>
+      <div class="diff-item reveal up"><div class="diff-ico"><i data-lucide="key-round"></i></div><h4>Vous restez propriétaire</h4><p>Le code, les accès, les noms de domaine : tout vous appartient. Aucune dépendance, aucun otage technique.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 MÉTHODE (patron B) -->
+<section class="sec on-light" id="methode" style="background:var(--surface)">
+  <div class="wrap split-b">
+    <div class="sticky">
+      <span class="idx reveal up">04 / Notre méthode</span>
+      <h2 class="h2 reveal up">Un projet sans mauvaise surprise</h2>
+      <p class="lead reveal up">Nous écrivons ce que nous nous engageons à livrer, et nous nous y tenons.</p>
+    </div>
+    <div>
+      <div class="steps">
+        <div class="step reveal right"><div class="step-n">1</div><div><h4>Nous écoutons</h4><p>Un échange pour comprendre votre activité, vos clients et votre objectif. Gratuit et sans engagement.</p></div></div>
+        <div class="step reveal right"><div class="step-n">2</div><div><h4>Nous chiffrons</h4><p>Un devis détaillé, un calendrier précis, un périmètre écrit noir sur blanc. Le prix ne bouge pas en cours de route.</p></div></div>
+        <div class="step reveal right"><div class="step-n">3</div><div><h4>Nous construisons</h4><p>Vous suivez l'avancement et validez à chaque étape. Aucune surprise à la livraison.</p></div></div>
+        <div class="step reveal right"><div class="step-n">4</div><div><h4>Nous livrons et accompagnons</h4><p>Formation à la prise en main, code et accès transmis, support après mise en ligne.</p></div></div>
+      </div>
+      <div class="guarantee reveal up">
+        <i data-lucide="file-signature"></i>
+        <p><b>Paiement en trois tranches</b>, au démarrage, à mi-parcours et à la livraison. Contrat signé avant tout début de travaux, et <b>deux séries de modifications incluses</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 TARIFS (grille D) -->
+<section class="sec on-light" id="tarifs">
+  <div class="wrap">
+    <span class="idx reveal up">05 / Nos tarifs</span>
+    <h2 class="h2 reveal up">Un site professionnel, quelle que soit la taille de votre entreprise</h2>
+    <p class="lead reveal up">Une présence en ligne sérieuse ne doit pas être réservée aux grandes structures. Nos offres commencent à 75 000 FCFA.</p>
+    <div class="prices">
+      <div class="pcard reveal up">
+        <h4>Présence Essentielle</h4>
+        <div class="price">75 000 <small>FCFA</small></div>
+        <ul>
+          <li><i data-lucide="check"></i> Une page complète</li>
+          <li><i data-lucide="check"></i> Bouton WhatsApp intégré</li>
+          <li><i data-lucide="check"></i> Référencement local</li>
+          <li><i data-lucide="check"></i> Vos textes et photos</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary magnetic">Choisir cette offre</a>
+      </div>
+      <div class="pcard feat reveal up">
+        <span class="badge"><i data-lucide="star" style="width:12px;height:12px"></i> Le plus choisi</span>
+        <h4>Site Essentiel</h4>
+        <div class="price">150 000 <small>FCFA</small></div>
+        <ul>
+          <li><i data-lucide="check"></i> Quatre à cinq pages</li>
+          <li><i data-lucide="check"></i> Personnalisation couleurs et logo</li>
+          <li><i data-lucide="check"></i> Référencement local</li>
+          <li><i data-lucide="check"></i> Formation à la prise en main</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary magnetic">Choisir cette offre</a>
+      </div>
+      <div class="pcard reveal up">
+        <h4>Site Sur Mesure</h4>
+        <div class="price">dès 300 000 <small>FCFA</small></div>
+        <ul>
+          <li><i data-lucide="check"></i> Design entièrement personnalisé</li>
+          <li><i data-lucide="check"></i> Structure libre</li>
+          <li><i data-lucide="check"></i> Contenus optimisés avec vous</li>
+          <li><i data-lucide="check"></i> Options catalogue et paiement</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary magnetic">Demander un devis</a>
+      </div>
+    </div>
+    <p class="price-foot reveal up">Catalogue en ligne dès 250 000 FCFA · Boutique avec paiement Mobile Money dès 450 000 FCFA · Maintenance 15 000 FCFA par mois</p>
+  </div>
+</section>
+
+<!-- 08 SÉRÉNITÉ (bloc sombre dans acte clair) -->
+<section class="sec on-light" style="background:var(--surface)">
+  <div class="wrap">
+    <div class="serenity reveal up">
+      <p class="eyebrow">Sans grosse avance</p>
+      <h2>Votre site pour 20 000 FCFA par mois</h2>
+      <div class="big">40 000 <small>FCFA à la signature</small></div>
+      <p>Puis 20 000 FCFA par mois pendant douze mois. Votre site, votre hébergement, votre nom de domaine, la maintenance et une modification par mois : tout est compris.</p>
+      <a href="contact.html" class="btn btn-primary btn-lg magnetic">Découvrir la Formule Sérénité <i data-lucide="arrow-right"></i></a>
+      <p class="hero-note" style="color:var(--silver-300);margin-top:var(--s6)"><i data-lucide="shield-check" style="width:16px;height:16px;color:var(--cyan-400)"></i> Aucune compétence technique requise de votre part.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS = transition acte II vers III (bords obliques cyan) -->
+<section class="stats-band on-dark">
+  <div class="wrap stats-grid" style="position:relative;z-index:1">
+    <div class="stat reveal up"><div class="stat-n" data-count="3" data-suffix=" sem.">0</div><div class="stat-l">Délai moyen de livraison</div></div>
+    <div class="stat reveal up"><div class="stat-n" data-count="6" data-suffix="">0</div><div class="stat-l">Technologies maîtrisées</div></div>
+    <div class="stat reveal up"><div class="stat-n" data-count="24" data-suffix="h">0</div><div class="stat-l">Délai de réponse</div></div>
+    <div class="stat reveal up"><div class="stat-n" data-count="100" data-suffix="%">0</div><div class="stat-l">Code qui vous appartient</div></div>
+  </div>
+</section>
+
+<section class="reals on-dark" id="realisations" style="background:var(--night-950)">
+  <div class="wrap">
+    <div class="reals-head">
+      <div>
+        <span class="idx reveal up">06 / Réalisations</span>
+        <h2 class="h2 reveal up" style="margin-bottom:0">Un aperçu de notre travail</h2>
+      </div>
+      <a href="realisations.html" class="btn btn-secondary magnetic reveal up">Toutes nos réalisations <i data-lucide="arrow-up-right"></i></a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hscroll">
+      <a href="etude-de-cas.html" class="rcard reveal up" data-cursor-label="Voir le projet →">
+        <div class="rmock"><div class="phone"><div class="screen"><div class="feed"><div class="ui-bar"></div><div class="ui-line"></div><div class="ui-line s"></div><div class="ui-grid"><div class="ui-tile"></div><div class="ui-tile"></div><div class="ui-tile"></div><div class="ui-tile"></div></div><div class="ui-line"></div><div class="ui-line s"></div><div class="ui-grid"><div class="ui-tile"></div><div class="ui-tile"></div><div class="ui-tile"></div><div class="ui-tile"></div></div><div class="ui-line"></div></div></div></div></div>
+        <div class="rbody"><span class="badge badge-demo">Démonstration</span><h4>Boutique de prêt-à-porter</h4><p>Catalogue en ligne, commande par WhatsApp et paiement Mobile Money.</p></div>
+      </a>
+      <a href="etude-de-cas.html" class="rcard reveal up" data-cursor-label="Voir le projet →">
+        <div class="rmock"><div class="phone"><div class="screen"><div class="feed"><div class="ui-bar"></div><div class="ui-line"></div><div class="ui-line"></div><div class="ui-line s"></div><div class="ui-grid"><div class="ui-tile"></div><div class="ui-tile"></div></div><div class="ui-line"></div><div class="ui-line s"></div><div class="ui-line"></div><div class="ui-grid"><div class="ui-tile"></div><div class="ui-tile"></div></div><div class="ui-line s"></div></div></div></div></div>
+        <div class="rbody"><span class="badge badge-demo">Démonstration</span><h4>École privée</h4><p>Site institutionnel avec pré-inscription et paiement des frais par MTN MoMo.</p></div>
+      </a>
+      <a href="etude-de-cas.html" class="rcard reveal up" data-cursor-label="Voir le projet →">
+        <div class="rmock"><div class="phone"><div class="screen"><div class="feed"><div class="ui-bar"></div><div class="ui-line"></div><div class="ui-line s"></div><div class="ui-grid"><div class="ui-tile"></div><div class="ui-tile"></div><div class="ui-tile"></div><div class="ui-tile"></div></div><div class="ui-line"></div><div class="ui-line s"></div><div class="ui-line"></div><div class="ui-grid"><div class="ui-tile"></div><div class="ui-tile"></div><div class="ui-tile"></div><div class="ui-tile"></div></div></div></div></div></div>
+        <div class="rbody"><span class="badge badge-demo">Démonstration</span><h4>Prestataire de services</h4><p>Prise de rendez-vous en ligne, confirmation et rappel automatiques par WhatsApp.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 10 CTA FINAL -->
+<section class="sec on-dark cta-final" style="background:var(--night-900)">
+  <div class="wrap">
+    <span class="idx reveal up" style="justify-content:center">07 / Passons à l'action</span>
+    <h2 class="reveal up" style="margin-top:var(--s6)">Parlons de votre projet.</h2>
+    <p class="lead reveal up">Un échange de quinze minutes suffit pour savoir si nous pouvons vous aider. Sans engagement, sans jargon.</p>
+    <div class="hero-cta reveal up" id="contact">
+      <a href="#" class="btn btn-primary btn-lg magnetic">Demander un devis gratuit <i data-lucide="arrow-right"></i></a>
+      <a href="#" class="btn btn-wa btn-lg magnetic"><span class="si" style="-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons/icons/whatsapp.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons/icons/whatsapp.svg)"></span> Écrire sur WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+</main>
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a href="#top" class="brand">AXIOM<span>.</span></a>
+      <p>Studio de développement web à taille humaine, basé à Cotonou. Nous rendons votre présence en ligne rentable.</p>
+      <div class="socials">
+        <a href="#" aria-label="WhatsApp"><span class="si" style="-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/whatsapp.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/whatsapp.svg)"></span></a>
+        <a href="#" aria-label="Facebook"><span class="si" style="-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/facebook.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/facebook.svg)"></span></a>
+        <a href="#" aria-label="Instagram"><span class="si" style="-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/instagram.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/instagram.svg)"></span></a>
+        <a href="#" aria-label="LinkedIn"><span class="si" style="-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linkedin.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linkedin.svg)"></span></a>
+        <a href="#" aria-label="TikTok"><span class="si" style="-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/tiktok.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/tiktok.svg)"></span></a>
+        <a href="#" aria-label="YouTube"><span class="si" style="-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/youtube.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/youtube.svg)"></span></a>
+      </div>
+    </div>
+    <div><h5>Services</h5><nav><a href="sites-web.html">Sites web</a><a href="catalogue.html">Catalogue &amp; réservation</a><a href="mobile-money.html">Paiement Mobile Money</a><a href="maintenance.html">Maintenance</a></nav></div>
+    <div><h5>Agence</h5><nav><a href="agence.html">Agence</a><a href="realisations.html">Réalisations</a><a href="tarifs.html">Tarifs</a><a href="contact.html">Contact</a></nav></div>
+    <div><h5>Contact</h5><nav><a href="contact.html">WhatsApp</a><a href="contact.html">contact@axiomdigital.bj</a><a href="#">Cotonou, Bénin</a><a href="#">Mentions légales</a></nav></div>
+  </div>
+  <div class="wrap foot-bottom">© 2026 Axiom Digital. Tous droits réservés.</div>
+</footer>
+
+<a href="#" class="wa" id="wa" aria-label="Discuter sur WhatsApp"><span class="si" style="-webkit-mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/whatsapp.svg);mask-image:url(https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/whatsapp.svg)"></span><span class="lbl">Discuter sur WhatsApp</span></a>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+if(window.lucide)lucide.createIcons();
+
+/* menu mobile */
+const mm=document.getElementById('mmenu');
+document.getElementById('burger').onclick=()=>{mm.classList.add('open')};
+document.getElementById('mclose').onclick=()=>{mm.classList.remove('open')};
+mm.querySelectorAll('a').forEach(a=>a.onclick=()=>mm.classList.remove('open'));
+
+/* reveal */
+const io=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*130);io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* split */
+document.querySelectorAll('.split').forEach(el=>{
+  el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>'<span class="word">'+w+'</span>').join(' ');
+  el.querySelectorAll('.word').forEach((w,i)=>w.style.transitionDelay=(i*90)+'ms');
+});
+const sio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');sio.unobserve(e.target)}})},{threshold:.3});
+document.querySelectorAll('.split').forEach(el=>sio.observe(el));
+
+/* compteurs */
+const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;
+const el=e.target,tg=+el.dataset.count,sf=el.dataset.suffix||'';
+if(reduce){el.textContent=tg+sf;cio.unobserve(el);return}
+const t0=performance.now(),dur=1800;
+(function tick(now){const p=Math.min((now-t0)/dur,1),e2=1-Math.pow(1-p,3);
+el.textContent=Math.round(tg*e2)+sf;if(p<1)requestAnimationFrame(tick)})(t0);
+cio.unobserve(el)})},{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* scroll: progress, navbar, wa mini */
+const bar=document.getElementById('progress'),nav=document.getElementById('nav');
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?scrollY/h*100:0)+'%';
+  nav.classList.toggle('scrolled',scrollY>60);
+},{passive:true});
+
+/* parallaxe */
+if(!reduce){const L=[...document.querySelectorAll('[data-parallax]')];
+addEventListener('scroll',()=>{L.forEach(l=>l.style.transform='translateY('+(scrollY*(+l.dataset.parallax))+'px)')},{passive:true});}
+
+/* ripple */
+document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click',e=>{
+  if(reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');
+  s.className='ripple';s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),900);
+}));
+
+/* hero réseau */
+(function(){const c=document.getElementById('net');if(!c||reduce)return;const x=c.getContext('2d');let w,h,p;
+function s(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;const n=Math.min(200,Math.floor(w*h/5800));
+p=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+s();addEventListener('resize',s);
+(function d(){x.clearRect(0,0,w,h);
+for(let i=0;i<p.length;i++){const a=p[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
+x.beginPath();x.arc(a.x,a.y,1.5,0,7);x.fillStyle='rgba(56,205,242,.75)';x.fill();
+for(let j=i+1;j<p.length;j++){const b=p[j],dd=Math.hypot(a.x-b.x,a.y-b.y);
+if(dd<130){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.strokeStyle='rgba(56,205,242,'+(.15*(1-dd/130))+')';x.stroke()}}}
+requestAnimationFrame(d)})()})();
+
+/* particules en fond de la bande technos */
+(function(){const c=document.getElementById('netBand');if(!c||reduce)return;const x=c.getContext('2d');let w,h,p;
+function s(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;const n=Math.min(80,Math.floor(w/12));
+p=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.3}))}
+s();addEventListener('resize',s);
+(function d(){x.clearRect(0,0,w,h);
+for(let i=0;i<p.length;i++){const a=p[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
+x.beginPath();x.arc(a.x,a.y,1.5,0,7);x.fillStyle='rgba(56,205,242,.7)';x.fill();
+for(let j=i+1;j<p.length;j++){const b=p[j],dd=Math.hypot(a.x-b.x,a.y-b.y);
+if(dd<90){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.strokeStyle='rgba(56,205,242,'+(.2*(1-dd/90))+')';x.stroke()}}}
+requestAnimationFrame(d)})()})();
+
+/* preloader constellation */
+(function(){const cv=document.getElementById('plc'),pre=document.getElementById('preloader');if(!cv||!pre)return;
+if(reduce){pre.classList.add('done');return}
+const x=cv.getContext('2d');let W,H,cx,cy,R;
+function s(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;cx=W/2;cy=H/2;R=Math.min(W,H)*.24}s();addEventListener('resize',s);
+const C=['56,205,242','6,140,169','232,237,244'],N=32,nd=[];
+for(let i=0;i<N;i++){const rg=i<9?.42:i<21?.78:1.06,an=i*2.39996,rd=R*rg*(.85+Math.random()*.3);
+nd.push({tx:cx+Math.cos(an)*rd,ty:cy+Math.sin(an)*rd*.92,x:Math.random()*W,y:Math.random()*H,c:C[Math.random()*3|0],ph:Math.random()*6.28})}
+const TC=1500,TH=1200,TO=850,LK=R*.78,t0=performance.now();
+(function l(now){const el=now-t0;let e,pu=0,ou=0;
+if(el<TC)e=1-Math.pow(1-el/TC,3);else if(el<TC+TH){e=1;pu=(el-TC)/TH}else{e=1;pu=1;ou=Math.min((el-TC-TH)/TO,1)}
+const ro=pu*.14,al=1-ou;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+const ps=nd.map(n=>{let X=n.x+(n.tx-n.x)*e,Y=n.y+(n.ty-n.y)*e;
+if(ro){const dx=X-cx,dy=Y-cy,co=Math.cos(ro),si=Math.sin(ro);X=cx+dx*co-dy*si;Y=cy+dx*si+dy*co}
+if(ou){const dx=X-cx,dy=Y-cy;X=cx+dx*(1+ou*1.7);Y=cy+dy*(1+ou*1.7)}return{X,Y,n}});
+x.lineWidth=1;
+for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],b=ps[j],d=Math.hypot(a.X-b.X,a.Y-b.Y);
+if(d>LK)continue;x.beginPath();x.moveTo(a.X,a.Y);x.lineTo(b.X,b.Y);x.strokeStyle='rgba(56,205,242,'+((1-d/LK)*.42*e*al)+')';x.stroke()}
+for(const q of ps){const br=1+(pu?Math.sin(now/380+q.n.ph)*.38:0);
+x.beginPath();x.arc(q.X,q.Y,2.3*br,0,7);x.fillStyle='rgba('+q.n.c+','+((.35+.65*e)*al)+')';x.fill()}
+x.globalCompositeOperation='source-over';
+if(ou>=1){pre.classList.add('done');return}requestAnimationFrame(l)})(t0);
+setTimeout(()=>pre.classList.add('done'),6000)})();
+
+/* curseur + poussière + magnétique */
+if(fine&&!reduce){
+const dot=document.getElementById('cdot'),ring=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+(function f(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(f)})();
+
+const du=document.getElementById('dust'),dx=du.getContext('2d'),DPR=Math.min(devicePixelRatio||1,2);
+function ds(){du.width=innerWidth*DPR;du.height=innerHeight*DPR;dx.setTransform(DPR,0,0,DPR,0,0)}ds();addEventListener('resize',ds);
+const CO=['56,205,242','6,140,169','232,237,244'];let pt=[],px=-1,py=-1;
+addEventListener('mousemove',e=>{const mv=px<0?0:Math.hypot(e.clientX-px,e.clientY-py),n=Math.min(3,1+Math.floor(mv/8));
+for(let k=0;k<n;k++)pt.push({x:e.clientX+(Math.random()-.5)*5,y:e.clientY+(Math.random()-.5)*5,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35-.15,life:1,size:Math.random()*1.4+.6,c:CO[Math.random()*3|0]});
+px=e.clientX;py=e.clientY;if(pt.length>260)pt.splice(0,pt.length-260)});
+let tg=[],tt;
+function rt(){tg=[...document.querySelectorAll('a,button,.svc,.pcard,.rcard,.diff-item')].map(el=>{const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}).filter(t=>t.y>-80&&t.y<innerHeight+80)}
+rt();addEventListener('scroll',()=>{clearTimeout(tt);tt=setTimeout(rt,100)},{passive:true});addEventListener('resize',rt);
+(function dl(){dx.clearRect(0,0,innerWidth,innerHeight);dx.globalCompositeOperation='lighter';
+if(px>=0){dx.lineWidth=1;for(const t of tg){const d=Math.hypot(px-t.x,py-t.y);if(d>210)continue;const a=(1-d/210)*.4;
+dx.beginPath();dx.moveTo(px,py);dx.lineTo(t.x,t.y);dx.strokeStyle='rgba(56,205,242,'+a+')';dx.stroke();
+dx.beginPath();dx.arc(t.x,t.y,2.2,0,7);dx.fillStyle='rgba(56,205,242,'+(a*1.5)+')';dx.fill()}}
+for(let i=pt.length-1;i>=0;i--){const p=pt[i];p.x+=p.vx;p.y+=p.vy;p.vy-=.0015;p.life-=.009;
+if(p.life<=0){pt.splice(i,1);continue}const a=p.life*p.life;
+dx.beginPath();dx.arc(p.x,p.y,p.size*(.4+p.life*.6),0,7);dx.fillStyle='rgba('+p.c+','+(a*.85)+')';dx.fill()}
+dx.globalCompositeOperation='source-over';requestAnimationFrame(dl)})();
+
+document.querySelectorAll('a,button,.svc,.pcard,.rcard').forEach(el=>{
+el.addEventListener('mouseenter',()=>dot.classList.add('hot'));
+el.addEventListener('mouseleave',()=>dot.classList.remove('hot'))});
+document.querySelectorAll('[data-cursor-label]').forEach(el=>{
+el.addEventListener('mouseenter',()=>{ring.classList.add('label');ring.textContent=el.dataset.cursorLabel});
+el.addEventListener('mouseleave',()=>{ring.classList.remove('label');ring.textContent=''})});
+
+/* boutons magnétiques */
+document.querySelectorAll('.magnetic').forEach(b=>{
+b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();
+b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.25)+'px,'+((e.clientY-r.top-r.height/2)*.4)+'px)'});
+b.addEventListener('mouseleave',()=>b.style.transform='')});
+
+/* tilt cartes réalisations */
+document.querySelectorAll('.rcard').forEach(c=>{
+c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
+c.style.transform='perspective(700px) rotateY('+((nx-.5)*14)+'deg) rotateX('+(-(ny-.5)*14)+'deg) translateY(-4px)'});
+c.addEventListener('mouseleave',()=>c.style.transform='')});
+}
+</script>
+</body>
+</html>
